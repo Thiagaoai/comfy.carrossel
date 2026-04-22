@@ -1,0 +1,38 @@
+# Caddyfile de exemplo para bot-carrossel
+# Copiar para /etc/caddy/Caddyfile e ajustar PUBLIC_DOMAIN
+#
+# Caddy faz HTTPS automático via Let's Encrypt. Garanta que o domínio
+# aponta para o IP do VPS ANTES de reiniciar o Caddy.
+
+PUBLIC_DOMAIN.duckdns.org {
+    # Apenas o endpoint de webhook é exposto
+    handle /webhook/postforme {
+        reverse_proxy localhost:8001
+    }
+
+    # Health check opcional
+    handle /health {
+        reverse_proxy localhost:8001
+    }
+
+    # Qualquer outra rota retorna 404
+    handle {
+        respond "Not Found" 404
+    }
+
+    # Rate limit leve pra proteger contra abuso
+    # (requer plugin caddy-ratelimit; opcional)
+    # rate_limit {
+    #     zone public_webhook {
+    #         key {remote_host}
+    #         events 100
+    #         window 1m
+    #     }
+    # }
+
+    # Logs estruturados
+    log {
+        output file /var/log/caddy/bot-carrossel.log
+        format json
+    }
+}

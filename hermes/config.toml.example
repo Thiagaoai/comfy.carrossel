@@ -1,0 +1,73 @@
+# ============================================================
+# Hermes Agent — config.toml
+# ============================================================
+# Copie para config.toml e preencha. NÃO comite o config.toml real.
+#
+# A sintaxe exata pode variar entre versões do Hermes. Consulte:
+#   hermes doctor
+#   hermes --help
+#   https://hermes-agent.nousresearch.com/docs
+# ============================================================
+
+# --- Modelo LLM principal ---
+[model]
+provider = "anthropic"
+name = "claude-sonnet-4-6"
+api_key_env = "ANTHROPIC_API_KEY"
+max_tokens = 4096
+temperature = 0.7
+
+# Histórico de conversa enviado ao modelo a cada turno
+# Controla custo — valores menores = mais barato, mas menos contexto
+max_history_tokens = 6000
+
+# --- Gateway de mensageria ---
+[gateway.telegram]
+token_env = "TELEGRAM_BOT_TOKEN"
+# IDs Telegram autorizados (obtenha falando com @userinfobot)
+allowed_users = [123456789]
+
+# --- System prompt do agente ---
+# Aponta para o arquivo com as instruções do agente
+system_prompt_file = "hermes/system_prompt.md"
+
+# --- MCP servers ---
+# Cada MCP é iniciado como subprocess via stdio pelo Hermes
+
+[[mcp_servers]]
+name = "imagens"
+command = "uv"
+args = [
+    "run",
+    "--directory", "/home/app/bot-carrossel/mcp_imagens",
+    "python", "-m", "src.server",
+]
+
+[[mcp_servers]]
+name = "postagem"
+command = "uv"
+args = [
+    "run",
+    "--directory", "/home/app/bot-carrossel/mcp_postagem",
+    "python", "-m", "src.server",
+]
+
+[[mcp_servers]]
+name = "jobs"
+command = "uv"
+args = [
+    "run",
+    "--directory", "/home/app/bot-carrossel/mcp_jobs",
+    "python", "-m", "src.server",
+]
+
+# --- Memória persistente ---
+[memory]
+enabled = true
+# Pasta onde Hermes guarda memórias de longo prazo
+# (normalmente dentro de ~/.hermes/ por padrão)
+
+# --- Logging ---
+[logging]
+level = "INFO"
+format = "json"

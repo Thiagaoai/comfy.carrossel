@@ -1,0 +1,53 @@
+[project]
+name = "mcp-imagens"
+version = "0.1.0"
+description = "MCP server para geração de imagens via fal.ai com storage no R2"
+requires-python = ">=3.11"
+authors = [{name = "Bot Carrossel"}]
+
+dependencies = [
+    "fastmcp>=0.2.0",
+    "fal-client>=0.4.0",
+    "httpx>=0.27.0",
+    "boto3>=1.34.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "python-dotenv>=1.0.0",
+    "aiosqlite>=0.20.0",
+    "structlog>=24.1.0",
+    "tenacity>=8.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.21.0",
+    "moto>=5.0.0",
+    "ruff>=0.3.0",
+    "pyright>=1.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "RET", "TCH"]
+ignore = ["E501"]  # line length (black handles)
+
+[tool.pyright]
+include = ["src"]
+strict = ["src"]
+pythonVersion = "3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

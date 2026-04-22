@@ -1,0 +1,26 @@
+[Unit]
+Description=Hermes Agent gateway (Telegram) for bot-carrossel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=app
+Group=app
+WorkingDirectory=/home/app/bot-carrossel
+Environment="PATH=/home/app/.local/bin:/usr/local/bin:/usr/bin:/bin"
+EnvironmentFile=/home/app/bot-carrossel/.env
+ExecStart=/home/app/.local/bin/hermes gateway
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=false
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,72 @@
+# Segredos e configuração local
+.env
+*.env
+!.env.example
+hermes/config.toml
+!hermes/config.toml.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Banco de dados
+data/
+!data/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs
+logs/
+!logs/.gitkeep
+*.log
+
+# Backups
+backups/
+*.bak
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+!.vscode/launch.json.example
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.trash/
+*.lock
+!uv.lock
+!poetry.lock
+!Pipfile.lock
+
+# Build
+dist/
+build/
+*.egg
+
+# Testes
+.tox/
+.nox/
+
+# Node (caso use alguma tool JS)
+node_modules/
+npm-debug.log

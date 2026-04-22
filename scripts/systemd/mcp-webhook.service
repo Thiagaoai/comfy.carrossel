@@ -1,0 +1,23 @@
+[Unit]
+Description=Webhook receiver for postforme.dev (bot-carrossel)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=app
+Group=app
+WorkingDirectory=/home/app/bot-carrossel/mcp_postagem
+EnvironmentFile=/home/app/bot-carrossel/mcp_postagem/.env
+ExecStart=/home/app/bot-carrossel/mcp_postagem/.venv/bin/uvicorn src.webhook_server:app --host 127.0.0.1 --port 8001
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
